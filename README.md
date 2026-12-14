@@ -13,8 +13,8 @@ The project is being developed prototype-first. Version 0.1 is **The First Origi
 
 ## Project status
 
-**Current milestone:** Sprint 1 — First Origin Space (initial scaffold committed; runtime verification pending).  
-**Implementation status:** Initial Godot project, workspace scene, and creation controls are in the Sprint 1 branch. A playable build has not yet been verified.
+**Current milestone:** Sprint 1 — First Origin Space (initial runtime test passed on the developer's Ubuntu desktop).  
+**Implementation status:** The Godot 4 project opens and runs; the Origin Space appears, and the user confirmed the initial workspace interactions are working.
 
 | Area | Current status |
 |---|---|
@@ -26,7 +26,7 @@ The project is being developed prototype-first. Version 0.1 is **The First Origi
 | Execution | Hybrid: local-first, optional cloud services |
 | Development strategy | Prototype-first |
 | First playable milestone | Sprint 1 — First Origin Space |
-| Code implementation | Initial scaffold committed on `sprint-1/first-origin-space`; runtime validation pending |
+| Code implementation | Initial workspace scaffold committed and runtime-tested on `sprint-1/first-origin-space` |
 
 ### Decisions established
 
@@ -384,17 +384,17 @@ Test creation, custom properties, combination, modification, further origination
 
 **First implementation target:** a working 3D creative workspace.
 
-- [ ] Install and configure Godot 4.x.
-- [ ] Create the initial Godot project in this repository.
-- [ ] Create project.godot and the main scene.
-- [ ] Build the Origin Space 3D environment.
-- [ ] Implement free camera movement and zoom.
-- [ ] Implement object creation: sphere, cube, and cylinder.
-- [ ] Implement object selection.
-- [ ] Implement move, rotate, and scale.
-- [ ] Produce the first playable build.
+- [x] Install and configure Godot 4.x.
+- [x] Create the initial Godot project in this repository.
+- [x] Create project.godot and the main scene.
+- [x] Build the Origin Space 3D environment.
+- [x] Implement free camera movement and zoom.
+- [x] Implement object creation: sphere, cube, and cylinder.
+- [x] Implement object selection.
+- [x] Implement move, rotate, and scale.
+- [x] Produce and run the first playable build.
 
-**Sprint 1 acceptance:** A player can enter an empty 3D workspace, create primitive objects, select them, and manipulate them.
+**Sprint 1 acceptance:** Initial desktop smoke test passed on the user's Ubuntu X399 system: Godot 4 opened the project, the 3D workspace appeared, and the user confirmed the requested initial interactions worked. This is an initial user-reported runtime verification, not yet a comprehensive automated acceptance suite.
 
 Do not implement AI, complex simulation, or a database prematurely. The first workspace should be useful without internet access.
 
@@ -463,8 +463,8 @@ The first prototype's limitations must not be mistaken for the long-term limits 
 
 **Current status**
 - Design and planning: initial baseline established.
-- Godot project implementation: not yet started or verified.
-- Sprint 1: pending.
+- Godot project implementation: initial workspace scaffold committed and opened successfully in Godot 4.
+- Sprint 1: initial runtime smoke test passed; broader acceptance testing and polish remain.
 
 ### 2026-12-14 — Sprint 1 implementation started
 
@@ -476,10 +476,24 @@ The first prototype's limitations must not be mistaken for the long-term limits 
 - Added a Godot `.gitignore`.
 - Applied a typed-material fix to the selection-highlight code during review.
 
-**Not yet verified**
-- Godot editor import and GDScript parsing.
-- Actual interaction behavior and desktop playability.
+**Runtime verification — user-reported, 2026-12-14**
+- Cloned the public repository branch successfully on Ubuntu.
+- Installed/launched Godot 4 and opened `project.godot` in the editor.
+- User confirmed the project opened, the 3D workspace appeared, and the initial interactions worked.
 - Save/load is intentionally not part of this first workspace scaffold.
+
+**Still outstanding**
+- Broader acceptance testing, edge cases, and interaction polish.
+- Automated tests and repeatable verification notes.
+
+### 2026-12-14 — First runtime test passed
+
+**Verified by user on Ubuntu / X399 desktop**
+- Repository cloned successfully after changing visibility to public.
+- Godot 4 opened the project successfully.
+- User confirmed the workspace and initial controls were working.
+
+This is a successful first smoke test. It does not yet establish full Sprint 1 acceptance across all edge cases or platforms.
 
 ### Ongoing progress update policy
 
