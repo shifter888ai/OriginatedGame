@@ -240,14 +240,18 @@ func _select_at(screen_position: Vector2) -> void:
 func _set_selected(body: StaticBody3D) -> void:
     if is_instance_valid(selected):
         var old_mesh := selected.get_child(0) as MeshInstance3D
-        if old_mesh and old_mesh.material_override:
-            old_mesh.material_override.albedo_color = selected.get_meta("base_color", Color.WHITE)
+        if old_mesh:
+            var old_material := old_mesh.material_override as StandardMaterial3D
+            if old_material:
+                old_material.albedo_color = selected.get_meta("base_color", Color.WHITE)
     selected = body
     if is_instance_valid(selected):
         var mesh := selected.get_child(0) as MeshInstance3D
-        if mesh and mesh.material_override:
-            selected.set_meta("base_color", mesh.material_override.albedo_color)
-            mesh.material_override.albedo_color = Color(1.0, 0.88, 0.28)
+        if mesh:
+            var material := mesh.material_override as StandardMaterial3D
+            if material:
+                selected.set_meta("base_color", material.albedo_color)
+                material.albedo_color = Color(1.0, 0.88, 0.28)
         status_label.text = "Selected: %s" % selected.name
     else:
         status_label.text = "No object selected."
