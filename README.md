@@ -1,2 +1,479 @@
-# OriginatedGame
-Originated Game
+# Originated Game
+
+**An open platform for origination.**  
+**Guiding principle:** Create what has never existed.
+
+Originated Game is a creation-first, open 3D sandbox. Its long-term purpose is to let players originate, modify, combine, experiment with, and further originate creations without being limited to a fixed catalogue of developer-defined objects.
+
+The project is being developed prototype-first. Version 0.1 is **The First Origination**: a small, working experience that proves one creation can be used to originate another, with the process preserved in a traceable history.
+
+> The game developers define the extensible creation framework—not the complete catalogue of things players may create.
+
+---
+
+## Project status
+
+**Current milestone:** Design approved; preparing Sprint 1.  
+**Implementation status:** No playable prototype has been implemented yet.
+
+| Area | Current status |
+|---|---|
+| GitHub repository | Created: [shifter888ai/OriginatedGame](https://github.com/shifter888ai/OriginatedGame) |
+| Product direction | Agreed |
+| Technical architecture | Initial specification prepared |
+| Engine | Godot 4.x selected |
+| Primary language | GDScript initially |
+| Execution | Hybrid: local-first, optional cloud services |
+| Development strategy | Prototype-first |
+| First playable milestone | Sprint 1 — First Origin Space |
+| Code implementation | Not started / not yet verified |
+
+### Decisions established
+
+| Dimension | Decision |
+|---|---|
+| Game type | Open-ended creation sandbox |
+| Primary focus | Creation |
+| Creation interface | Visual tools + natural language |
+| Environment | 3D |
+| Creative freedom | Open; no mandatory creation categories or linear progression |
+| Initial creation domain | Everything, approached progressively |
+| First-version priority | Maximum creative freedom |
+| Engine | Godot 4.x |
+| Execution model | Hybrid, with core gameplay local |
+| Development target | Working prototype, with extensible architecture developed alongside it |
+
+The initial AI interface is optional. The game must remain useful offline and must support core creation without an AI provider.
+
+---
+
+## 1. Vision and design principles
+
+1. **Universal creation:** The underlying model should support many kinds of creations—objects, materials, organisms, machines, environments, worlds, and future player-defined forms.
+2. **Creative freedom:** No mandatory missions, fixed story progression, or predetermined winning condition.
+3. **Extensibility:** New properties, capabilities, structures, and behaviors should be definable without adding a hardcoded class for every creation.
+4. **Emergence:** Interactions may produce outcomes not explicitly listed as predefined objects. Results should be explainable and traceable to the rules and inputs that produced them.
+5. **Further origination:** A creation may become an input or originator for another creation.
+6. **Traceable lineage:** Preserve creation provenance, parent relationships, operations, and versions.
+7. **Local-first operation:** Rendering, object management, core origination, basic simulation, and local persistence run on the player's computer.
+8. **Optional cloud intelligence:** Cloud AI and future online services enhance the experience but are not prerequisites for core gameplay.
+9. **Reversibility and reproducibility:** Support undo, versioning, restoration, and repeatable operations where deterministic behavior is possible.
+10. **Safety by design:** Player-defined and AI-proposed behaviors run through a controlled system, not unrestricted code execution.
+
+### What Originated Game is—and is not
+
+Originated Game is intended to become a platform for origination, not merely a conventional building game with a fixed collection of tools and objects. The first prototype will necessarily be limited; those prototype limits must not become the conceptual limits of the platform.
+
+Combat, mandatory missions, cryptocurrency/NFT systems, multiplayer, and elaborate civilization simulation are explicitly out of scope for the first prototype.
+
+---
+
+## 2. Core gameplay concept
+
+The basic creative cycle is:
+
+1. **Originate** — create something through direct tools, structured parameters, natural language, or existing creations.
+2. **Experiment** — change properties, structures, relationships, and behaviors.
+3. **Observe** — inspect the result and its interactions.
+4. **Discover** — identify useful, surprising, or emergent outcomes.
+5. **Originate further** — use the result as an input to create something else.
+
+Players may create in any domain supported by the current engine. There is no required order in which domains must be unlocked.
+
+### Origin Space
+
+The initial experience opens into an empty 3D creative workspace called **Origin Space**. This is a player's workspace, not a claim that it represents Origin itself.
+
+The workspace should support:
+
+- Free camera navigation.
+- Creation and placement of objects.
+- Selection and direct manipulation.
+- Property inspection and editing.
+- Combining and deriving creations.
+- Saving, reloading, duplicating, and restoring creations.
+- Inspection of origination lineage.
+
+Future versions may support multiple independent worlds, nested universes or dimensions, shared environments, and collaborative creation.
+
+---
+
+## 3. Technical architecture
+
+### Architecture rule
+
+Keep the origination and data model independent of Godot rendering nodes wherever practical. Godot supplies the interactive 3D application; Originated Game supplies the extensible creation model and origination logic.
+
+The first implementation should remain a single Godot application with logical modules and clear interfaces. Do not introduce microservices or separate infrastructure prematurely.
+
+### Seven logical subsystems
+
+| Subsystem | Responsibility |
+|---|---|
+| Origination Engine | Create, combine, derive, duplicate, modify, and validate creations |
+| Structure Engine | Geometry, composition, hierarchy, and visual representation |
+| Property Engine | Built-in and custom attributes, types, validation, and modification |
+| Behavior Engine | Declarative triggers, conditions, actions, and responses |
+| Simulation Engine | Interactions, physics, state changes, and simulation updates |
+| Emergence Engine | Detect and record significant outcomes and new possibilities |
+| Lineage Engine | Provenance, parent-child relationships, versions, and operation history |
+
+These are logical boundaries, not a requirement to deploy seven separate programs.
+
+### Origin Object Model (OOM)
+
+An **Origin Object** is the common conceptual representation of a creation.
+
+An object definition should support:
+
+| Field | Purpose |
+|---|---|
+| id | Stable unique identifier |
+| name / description | Human-readable identity |
+| schema_version | Data-format compatibility |
+| definition_version | Revision of the reusable blueprint |
+| structure | Geometry and composition |
+| properties | Built-in and custom attributes |
+| capabilities | Composable functional descriptions |
+| behaviors | Declarative behavior definitions |
+| relationships | References to other creations |
+| origin | Provenance and creation method |
+
+Keep three concepts separate:
+
+- **Object definition:** the reusable blueprint.
+- **Object instance:** an occurrence of that definition in a world.
+- **Instance state:** the current state of that occurrence.
+
+Changing a definition must not silently overwrite existing instances. Propagation of definition changes must be an explicit operation.
+
+### Extensible properties and capabilities
+
+Initial property value types may include Boolean, integer, floating-point number, string, vector, color, structured data, and references to other creations.
+
+Initial example capability labels may include physical, structural, energy, growth, interaction, and custom. These are examples, not mandatory categories or limits.
+
+A player-created property or capability should be representable as data and should not require a developer to add a new hardcoded object class.
+
+### Origination operations
+
+The initial model should distinguish these operations:
+
+| Operation | Meaning |
+|---|---|
+| Create | Produce a new definition |
+| Modify | Change a definition |
+| Duplicate | Produce another instance or copy |
+| Combine | Use multiple creations as inputs to originate a new creation |
+| Derive | Create a new definition based on an existing one |
+| Instantiate | Place a definition into a world |
+| Remove | Remove an instance while retaining its history |
+| Restore | Restore a previous version or state |
+
+A combination such as **A + B → C** records both parents, the operation, relevant parameters, and the resulting definition. Not every combination must be valid; validation should explain why an operation cannot be completed.
+
+### Behavior and simulation
+
+Begin with a controlled, declarative behavior format:
+
+- Trigger
+- Conditions
+- Actions
+- Parameters
+- Execution priority
+
+Do not execute unrestricted AI-generated source code. Use a restricted interpreter or similarly controlled mechanism for custom behavior. Keep behavior definitions separate from Godot physics. Use Godot's physics for initial spatial interactions, and record significant state changes.
+
+Deterministic behavior should be supported where practical. Reproducibility claims must include the relevant initial state, operation sequence, rule versions, and simulation settings.
+
+### Emergence
+
+The Emergence Engine initially records significant outcomes and their inputs. It should not label arbitrary randomness as emergence. Each recorded result should be traceable to the creations, rules, and interactions involved.
+
+---
+
+## 4. AI and hybrid execution
+
+### AI is an assistant, not the simulation authority
+
+Proposed flow:
+
+**Player Input → AI Adapter → Creation Proposal → Validation → Player Approval → Origination Engine**
+
+AI may interpret descriptions, propose structured definitions, suggest modifications, identify interesting interactions, and explain results.
+
+AI must not silently modify the world or directly execute arbitrary code.
+
+The provider interface should be modular and support local and cloud models. Start with a mock provider to test the request/response contract before connecting a real model.
+
+### Local responsibilities
+
+- 3D rendering and interface.
+- Object definitions and instances.
+- Creation and combination operations.
+- Property management.
+- Basic simulation and behavior execution.
+- Lineage tracking.
+- Local save/load.
+
+### Optional external responsibilities
+
+- AI interpretation and generation.
+- Future sharing, collaboration, and synchronization.
+- Optional remote storage.
+
+Core gameplay must continue when disconnected from the internet.
+
+---
+
+## 5. Initial technology choices
+
+| Component | Initial choice |
+|---|---|
+| 3D engine | Godot 4.x |
+| Main language | GDScript |
+| Data interchange | JSON |
+| Runtime object model | Engine-independent data structures where practical |
+| 3D representation | Godot Node3D / mesh resources |
+| Basic physics | Godot Physics |
+| Custom behavior | Controlled declarative interpreter |
+| Persistence | SQLite, introduced when persistence work begins |
+| AI | Provider-independent adapter; mock provider first |
+| Version control | Git |
+| Repository hosting | GitHub |
+
+Avoid unnecessary containers, servers, microservices, and cloud infrastructure in version 0.1.
+
+Godot is selected for the prototype because it is open source and supports rapid experimentation. The core data model should avoid unnecessary coupling to Godot so that future technology choices remain possible.
+
+---
+
+## 6. Proposed repository structure
+
+Create directories as their implementation begins; do not create empty placeholder modules simply to match the full future tree.
+
+    OriginatedGame/
+    ├── project.godot
+    ├── README.md
+    ├── LICENSE
+    ├── .gitignore
+    ├── docs/
+    │   ├── VISION.md
+    │   ├── TECHNICAL_SPEC.md
+    │   ├── ARCHITECTURE.md
+    │   ├── ORIGIN_OBJECT_MODEL.md
+    │   ├── ROADMAP.md
+    │   └── DECISIONS/
+    ├── scenes/
+    │   ├── main/
+    │   ├── world/
+    │   ├── objects/
+    │   └── ui/
+    ├── scripts/
+    │   ├── core/
+    │   ├── origination/
+    │   ├── objects/
+    │   ├── structure/
+    │   ├── behavior/
+    │   ├── simulation/
+    │   ├── emergence/
+    │   ├── lineage/
+    │   ├── ai/
+    │   ├── persistence/
+    │   └── ui/
+    ├── data/
+    │   ├── schemas/
+    │   ├── examples/
+    │   └── templates/
+    ├── assets/
+    │   ├── materials/
+    │   ├── models/
+    │   ├── textures/
+    │   └── icons/
+    ├── tests/
+    │   ├── unit/
+    │   ├── integration/
+    │   └── acceptance/
+    └── tools/
+        ├── validate_data.gd
+        └── export_creations.gd
+
+Repository conventions:
+
+- **docs/** is the authoritative design documentation.
+- **scenes/** contains Godot scenes.
+- **scripts/** contains application and engine logic.
+- **data/** contains schemas, examples, and reusable definitions.
+- **assets/** contains visual resources.
+- **tests/** verifies the behavior of the creation system.
+
+---
+
+## 7. Development roadmap
+
+The project is prototype-first. Build a usable vertical slice early and expand it incrementally.
+
+| Phase | Scope | Completion evidence |
+|---|---|---|
+| 0. Specification | Vision, object model, architecture, scope | Design decisions documented |
+| 1. 3D workspace | Origin Space, camera, selection, transforms, primitive creation | Playable 3D sandbox |
+| 2. Object model | Definitions, instances, custom properties, IDs, serialization | Objects can be defined, edited, saved as data, and reconstructed |
+| 3. Origination | Create, combine, derive, modify, lineage, versioning | A + B → C with provenance |
+| 4. Behavior and simulation | Declarative rules, conditions, actions, interactions | A creation responds to another through a defined rule |
+| 5. Persistence | SQLite, world state, definitions, lineage, restoration | Experiment survives application restart |
+| 6. AI integration | Provider interface, mock provider, validation, approval, real provider | Natural-language proposal becomes an editable creation |
+| 7. Prototype testing | Acceptance tests, reliability, refinement | Version 0.1 acceptance criteria pass |
+
+### Phase 1 — 3D workspace
+
+1. Create the Godot project and main 3D scene.
+2. Build Origin Space.
+3. Implement camera movement and zoom.
+4. Add object selection.
+5. Add move, rotate, and scale controls.
+6. Add sphere, cube, and cylinder creation.
+
+### Phase 2 — Origin Object Model
+
+1. Implement object definitions and instances.
+2. Add extensible custom properties.
+3. Add stable unique identifiers.
+4. Add JSON serialization and validation.
+5. Connect the property inspector.
+
+### Phase 3 — Origination Engine
+
+1. Implement creation and modification.
+2. Implement combination and derivation.
+3. Record parent relationships and operations.
+4. Add definition versioning.
+5. Add undo/restore support.
+
+### Phase 4 — Behavior and experimentation
+
+1. Define declarative behavior data.
+2. Implement conditions and actions.
+3. Detect basic object interactions.
+4. Record simulation results.
+5. Add basic emergence event recording.
+
+### Phase 5 — Persistence
+
+1. Integrate SQLite.
+2. Save world state and object definitions.
+3. Save lineage and operation history.
+4. Restore worlds.
+5. Test repeated and interrupted saves.
+
+### Phase 6 — AI integration
+
+1. Define a provider-independent interface.
+2. Implement a mock provider.
+3. Define structured creation proposals.
+4. Validate proposals.
+5. Require player approval.
+6. Connect one local or cloud provider.
+
+### Phase 7 — Testing and refinement
+
+Test creation, custom properties, combination, modification, further origination, lineage, save/reload, offline operation, and invalid definitions.
+
+---
+
+## 8. Sprint 1 — First Origin Space
+
+**First implementation target:** a working 3D creative workspace.
+
+- [ ] Install and configure Godot 4.x.
+- [ ] Create the initial Godot project in this repository.
+- [ ] Create project.godot and the main scene.
+- [ ] Build the Origin Space 3D environment.
+- [ ] Implement free camera movement and zoom.
+- [ ] Implement object creation: sphere, cube, and cylinder.
+- [ ] Implement object selection.
+- [ ] Implement move, rotate, and scale.
+- [ ] Produce the first playable build.
+
+**Sprint 1 acceptance:** A player can enter an empty 3D workspace, create primitive objects, select them, and manipulate them.
+
+Do not implement AI, complex simulation, or a database prematurely. The first workspace should be useful without internet access.
+
+---
+
+## 9. Version 0.1 — The First Origination
+
+The first major prototype must prove the core origination cycle.
+
+A player should be able to:
+
+1. Open an empty Origin Space.
+2. Create at least two independent objects.
+3. Define custom properties for both.
+4. Combine them into a third creation.
+5. Inspect the new creation's structure and properties.
+6. Modify the third creation.
+7. Use it to originate a fourth creation.
+8. Inspect the complete lineage.
+9. Save the world.
+10. Restart the application and restore the world correctly.
+11. Perform core operations without internet access.
+
+### Main acceptance test
+
+A player creates A and B, combines them to originate C, modifies C, and uses C to originate D. The game preserves the creation history and allows the player to inspect and reproduce the process.
+
+Initial performance target: a responsive desktop prototype with hundreds of simple active object instances on the target development computer. This is a test target, not a guaranteed performance specification.
+
+---
+
+## 10. Future expansion
+
+The architecture should leave room for, but version 0.1 does not need to implement:
+
+- Custom materials and complex physical properties.
+- Living organisms and biological systems.
+- Intelligent organisms and cognitive behaviors.
+- Machines and technologies.
+- Environments and ecosystems.
+- Planets and universes.
+- Player-defined dimensions and systems.
+- Advanced emergent behavior.
+- Multiplayer and collaborative origination.
+- Shared creation libraries.
+
+The first prototype's limitations must not be mistaken for the long-term limits of Originated Game.
+
+---
+
+## 11. Progress log
+
+### 2026-12-14 — Project foundation
+
+**Completed**
+- GitHub repository created: shifter888ai/OriginatedGame.
+- Product direction agreed: open 3D sandbox focused on creation.
+- Visual and natural-language creation interfaces selected.
+- Initial creation domain set to everything.
+- Maximum creative freedom selected as the first-version priority.
+- Godot 4.x selected as the engine.
+- Hybrid local/cloud execution selected.
+- Prototype-first development strategy selected.
+- Initial technical architecture, repository structure, roadmap, and Sprint 1 plan prepared.
+- README established as the ongoing project overview and progress record.
+
+**Current status**
+- Design and planning: initial baseline established.
+- Godot project implementation: not yet started or verified.
+- Sprint 1: pending.
+
+### Ongoing progress update policy
+
+Update this README as the project advances. Keep the project status, current milestone, decisions, roadmap checklists, acceptance results, and dated progress log accurate. Distinguish planned work from implemented and tested work. Never mark a task complete until the corresponding result has been verified.
+
+---
+
+## 12. Guiding principle
+
+**Originated Game is not about creating everything that already exists. It is about enabling the origination of things that have never existed before.**
+
+Build the framework so it can grow beyond what its original developers can imagine today.
