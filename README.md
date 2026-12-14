@@ -13,8 +13,8 @@ The project is being developed prototype-first. Version 0.1 is **The First Origi
 
 ## Project status
 
-**Current milestone:** Design approved; preparing Sprint 1.  
-**Implementation status:** No playable prototype has been implemented yet.
+**Current milestone:** Sprint 1 — First Origin Space (initial scaffold committed; runtime verification pending).  
+**Implementation status:** Initial Godot project, workspace scene, and creation controls are in the Sprint 1 branch. A playable build has not yet been verified.
 
 | Area | Current status |
 |---|---|
@@ -26,7 +26,7 @@ The project is being developed prototype-first. Version 0.1 is **The First Origi
 | Execution | Hybrid: local-first, optional cloud services |
 | Development strategy | Prototype-first |
 | First playable milestone | Sprint 1 — First Origin Space |
-| Code implementation | Not started / not yet verified |
+| Code implementation | Initial scaffold committed on `sprint-1/first-origin-space`; runtime validation pending |
 
 ### Decisions established
 
@@ -465,6 +465,21 @@ The first prototype's limitations must not be mistaken for the long-term limits 
 - Design and planning: initial baseline established.
 - Godot project implementation: not yet started or verified.
 - Sprint 1: pending.
+
+### 2026-12-14 — Sprint 1 implementation started
+
+**Committed to `sprint-1/first-origin-space`**
+- Added the initial Godot 4.x project configuration.
+- Added the Origin Space scene and a procedural 3D workspace scaffold.
+- Added camera navigation, primitive creation, click selection, and keyboard transforms/deletion.
+- Added `docs/SPRINT_1.md` with controls, scope, acceptance checklist, and known limitations.
+- Added a Godot `.gitignore`.
+- Applied a typed-material fix to the selection-highlight code during review.
+
+**Not yet verified**
+- Godot editor import and GDScript parsing.
+- Actual interaction behavior and desktop playability.
+- Save/load is intentionally not part of this first workspace scaffold.
 
 ### Ongoing progress update policy
 
