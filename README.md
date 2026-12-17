@@ -106,6 +106,47 @@ Originated Game should not impose a single worldview, game genre, moral alignmen
 
 ---
 
+## Hybrid game experience model
+
+Originated Game should support both immediately playable experiences and unrestricted game origination. Players must not be required to create a universe before they can enjoy the platform.
+
+### Three complementary ways to play
+
+1. **Pre-originated universes — ready to play**
+   - Provide a varied collection of prepared universes and gameplay experiences.
+   - Each may have distinctive environments, entities, rules, interactions, challenges, and styles of play.
+   - Players can choose an experience and enter immediately, without learning creation tools.
+   - The collection should include genuinely different and unexpected possibilities, not merely cosmetic variations of one formula.
+
+2. **Open Origination — create your own**
+   - Provide an open environment where players can originate their own universes and gameplay.
+   - Players may define environments, space/time conditions, entities, rules, roles, interactions, objectives, and whether the experience has objectives at all.
+   - Do not impose a required genre, template, progression path, or creation skill level.
+
+3. **Hybrid / Remix — start from something and transform it**
+   - Let players modify a prepared universe or gameplay experience.
+   - Let them combine elements or systems from different experiences where compatible.
+   - Let them branch, remix, and publish their own variations without overwriting the original.
+   - A remix can become a completely independent origination.
+
+These are complementary entry points, not mandatory progression stages. Players may remain players, become modifiers, or originate from scratch at any time.
+
+### Design principle
+
+**Creation must be an opportunity, never an obligation.** Originated Game must be enjoyable for people who only want to play, while offering extensive creative freedom to people who want to originate.
+
+### Platform ecosystem implication
+
+- Prepared experiences make the platform immediately accessible.
+- Independent creators can publish new universes and gameplay experiences.
+- Players can discover, experience, rate, and optionally remix community creations.
+- Original creators retain attribution and lineage for derivatives.
+- The platform should distinguish official starter experiences, community creations, and private/unpublished experiments.
+
+The experience browser should eventually let players discover worlds by meaningful differences in gameplay and universe rules—not just by visual theme.
+
+---
+
 ## 2. Core gameplay concept
 
 The basic creative cycle is:
@@ -532,6 +573,12 @@ The first prototype's limitations must not be mistaken for the long-term limits 
 - User confirmed the workspace and initial controls were working.
 
 This is a successful first smoke test. It does not yet establish full Sprint 1 acceptance across all edge cases or platforms.
+
+### 2026-12-18 — Hybrid game experience model
+
+- Established three complementary ways to experience the platform: pre-originated universes, open origination, and hybrid/remix.
+- Recorded that players must be able to enjoy ready-to-play experiences without creating anything.
+- Added implications for community publishing, remixing, attribution, and creation lineage.
 
 ### 2026-12-18 — Added game-origination reference
 
