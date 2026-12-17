@@ -28,6 +28,10 @@ The project is being developed prototype-first. Version 0.1 is **The First Origi
 | First playable milestone | Sprint 1 — First Origin Space |
 | Code implementation | Initial workspace scaffold committed and runtime-tested on `sprint-1/first-origin-space` |
 
+### Reference material
+
+- [What Does The Ultimate Source Like?](https://awakenology.org/What-does-The-Ultimate-Source-like/) — conceptual reference for game origination, creator/player/NPC roles, open-ended game styles, challenge design, player agency, and the create/enter/exit cycle. See the dedicated reference framework below.
+
 ### Decisions established
 
 | Dimension | Decision |
@@ -65,6 +69,40 @@ The initial AI interface is optional. The game must remain useful offline and mu
 Originated Game is intended to become a platform for origination, not merely a conventional building game with a fixed collection of tools and objects. The first prototype will necessarily be limited; those prototype limits must not become the conceptual limits of the platform.
 
 Combat, mandatory missions, cryptocurrency/NFT systems, multiplayer, and elaborate civilization simulation are explicitly out of scope for the first prototype.
+
+---
+
+## Reference framework — *What Does The Ultimate Source Like?*
+
+Primary reference: [What Does The Ultimate Source Like?](https://awakenology.org/What-does-The-Ultimate-Source-like/) (YWS, Third Edition, 2020–2022).
+
+This article is a conceptual reference for how games may be originated, structured, entered, experienced, and exited. Its descriptions are treated as source material for design exploration; they are not automatically treated as implemented game rules or independently verified claims about reality.
+
+### Concepts extracted from the reference
+
+1. **Creation through imagination:** A game creator can originate the game environment, props, roles, and conditions rather than selecting only from a fixed catalogue.
+2. **Creator, player, and NPC roles:** A creator designs and manages a game; a player enters and plays it; NPCs provide background roles and may be controlled by an AI system. Roles may also be mixed.
+3. **Open-ended game forms:** Game styles can vary across fundamental conditions and contrasting possibilities. The examples in the article are illustrative, not a closed genre list.
+4. **Game creation and game solving:** The reference distinguishes creating a game from breaking or solving it. Creating establishes the situation or challenge; solving responds to it.
+5. **Challenge through constraints and uncertainty:** Restrictions, unknowns, surprises, and complexity can make a game more challenging.
+6. **Player agency:** The reference emphasizes the ability to choose whether to participate, leave, or change roles.
+7. **Three broad stages:** Creating a game, entering and playing it, and breaking/exiting it.
+
+### Design implications for Originated Game
+
+These concepts suggest capabilities to explore in the platform:
+
+- **Game origination as a first-class creation domain:** A player should be able to originate not only objects inside a game, but also a game itself—its space, time model, rules, roles, entities, relationships, constraints, and objectives (if any).
+- **Role system:** Support creator, player, NPC, and mixed roles as configurable role definitions rather than hardcoded character classes.
+- **World and rule origination:** Allow creators to define the conditions under which a game operates, including alternative or contradictory rule sets in separate game instances.
+- **Challenge configuration:** Make restrictions, uncertainty, surprise, and complexity adjustable design parameters. Do not assume that greater difficulty is always more enjoyable; let creators and players decide.
+- **Entry, exit, and role switching:** Treat entering a game, leaving it, and changing roles as explicit player-controlled transitions. Preserve the player's ability to return to the creation workspace.
+- **Create / play / resolve cycle:** Keep game creation, participation, and resolution distinguishable, while allowing creators to combine or repeat these stages freely.
+- **AI-driven background roles:** NPC behavior may use AI, but it must remain governed by creator-defined permissions and the game's rules. AI must not become an unrestricted authority over the simulation.
+
+### Important boundary
+
+Originated Game should not impose a single worldview, game genre, moral alignment, or fixed purpose. The reference's examples should inspire a flexible origination framework, not become mandatory lore or doctrine. Players should be able to create games with different premises, rules, roles, and interpretations—including games that do not use these concepts.
 
 ---
 
@@ -494,6 +532,12 @@ The first prototype's limitations must not be mistaken for the long-term limits 
 - User confirmed the workspace and initial controls were working.
 
 This is a successful first smoke test. It does not yet establish full Sprint 1 acceptance across all edge cases or platforms.
+
+### 2026-12-18 — Added game-origination reference
+
+- Added YWS's [What Does The Ultimate Source Like?](https://awakenology.org/What-does-The-Ultimate-Source-like/) as a core conceptual reference.
+- Extracted design concepts covering imagination-led game creation, creator/player/NPC roles, open-ended game forms, creation and solving, challenge factors, player agency, and the create/enter/exit stages.
+- Documented potential game-system implications while keeping reference concepts distinct from implemented features and avoiding a single mandatory worldview.
 
 ### Ongoing progress update policy
 
